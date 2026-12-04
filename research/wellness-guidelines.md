@@ -21,9 +21,9 @@
 ## 2. Weekly Physical Activity Recommendations
 
 ### 2.1 Weekly Aerobic Activity
-- **Recommendation:** Aim for **at least 150–300 minutes of moderate-intensity** aerobic activity per week, **or 75–150 minutes of vigorous-intensity** aerobic activity, or an equivalent mix of both.
+- **Recommendation:** Aim for **at least 150–300 minutes of moderate-intensity** aerobic activity per week (or **75–150 minutes of vigorous-intensity** activity), focusing on basic everyday movement.
 - **Intended population:** Adults aged 18–64 (and 65+ with appropriate adjustments).
-- **Simple explanation:** Brisk walking, cycling, or active sports for around 20–45 minutes on most days adds up to 150+ minutes a week. Even if you start small, *some physical activity is better than none*—building up gradually still brings real benefits.
+- **Simple explanation:** Simple, accessible aerobic activities—such as **brisk walking, cycling, swimming, jogging, or taking the stairs**—for 20–45 minutes most days help strengthen the heart, lungs, and immune system, lowering the risk of common chronic illnesses. Even starting small counts: *some physical activity is better than none.*
 - **Source organisation:** World Health Organization (WHO)
 - **Direct reference URL:** https://www.who.int/news-room/fact-sheets/detail/physical-activity
 - **Limitations or exceptions:** People with chronic conditions, injuries, mobility limitations, or who are pregnant should adapt intensity and type of activity with guidance from a healthcare professional.
@@ -68,23 +68,4 @@
 - **Direct reference URL:** https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/water-drinks-nutrition/
 - **Limitations or exceptions:** Athletes or individuals managing low blood sugar (hypoglycemia) may have different short-term carbohydrate needs under medical guidance.
 
----
-
-## 5. Basic Vital & Health Reference Ranges (Educational Only)
-
-### 5.1 Blood Pressure (BP)
-- **Recommendation:** For general adult wellness awareness, a **normal blood pressure** reading is **less than 120/80 mm Hg** (systolic under 120 and diastolic under 80). Readings of 120–129 / < 80 mm Hg are considered elevated.
-- **Intended population:** General adult population (ages 18+).
-- **Simple explanation:** Blood pressure measures how hard blood pushes against artery walls. The top number (systolic) is the pressure when the heart beats, and the bottom number (diastolic) is the pressure when the heart rests between beats.
-- **Source organisation:** Centers for Disease Control and Prevention (CDC)
-- **Direct reference URL:** https://www.cdc.gov/high-blood-pressure/about/index.html
-- **Limitations or exceptions:** A single high or low reading does not mean a diagnosis—stress, caffeine, recent exercise, or cuff position can temporarily change readings. *(Note: Blood pressure is not yet part of the application's input form, and HealthSphere cannot diagnose hypertension.)*
-
-### 5.2 Fasting Blood Sugar (Glucose)
-- **Recommendation:** For general adult wellness awareness, a **normal fasting blood sugar** level (after not eating for at least 8 hours) is **under 6.0 mmol/L** (typically **4.0–5.4 mmol/L** for adults without diabetes).
-- **Intended population:** General adult population without diagnosed diabetes.
-- **Simple explanation:** Blood sugar (glucose) is the main source of energy for your body. Checking it after fasting gives a baseline view of how your body manages sugar.
-- **Source organisation:** National Health Service (NHS)
-- **Direct reference URL:** https://www.nhs.uk/conditions/high-blood-sugar-hyperglycaemia/
-- **Limitations or exceptions:** Blood sugar rises naturally after meals, so fasting and post-meal ranges are different. Units also vary by country (mmol/L in the UK vs. mg/dL in the US/India). *(Note: Blood sugar is not yet part of the application's input form, and HealthSphere cannot diagnose diabetes or pre-diabetes.)*
 
