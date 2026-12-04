@@ -9,7 +9,7 @@
 - **Guideline:** **7 or more hours** of sleep per night for adults (18–60).
 - **Why it matters:** Supports focus, mood, and daily energy. Less than 7 hours regularly is insufficient sleep.
 - **Exceptions:** Teens (13–17) need 8–10 hours; shift workers or people with sleep disorders should consult a doctor.
-- **Source (WHO / MoHFW):** https://www.who.int/health-topics/sleep
+- **Source (CDC):** https://www.cdc.gov/sleep/about/index.html
 
 ---
 
