@@ -32,8 +32,8 @@
 - **Recommendation:** Include muscle-strengthening activities involving all major muscle groups on **2 or more days per week**.
 - **Intended population:** Adults aged 18+ (older adults 65+ should also add balance and strength activities on 3 or more days per week).
 - **Simple explanation:** Activities like bodyweight exercises, resistance bands, or lifting weights twice a week help keep muscles and bones strong alongside cardio.
-- **Source organisation:** World Health Organization (WHO)
-- **Direct reference URL:** https://www.who.int/news-room/fact-sheets/detail/physical-activity
+- **Source organisation:** National Health Service (NHS)
+- **Direct reference URL:** https://www.nhs.uk/live-well/exercise/how-to-improve-strength-flexibility/
 - **Limitations or exceptions:** Proper form and gradual progression are important to avoid strain or injury, especially for beginners.
 
 ---
