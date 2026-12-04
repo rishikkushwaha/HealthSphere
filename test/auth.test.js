@@ -60,6 +60,17 @@ async function get(path, cookieHeader) {
   return { status: res.status, body: await res.json() };
 }
 
+async function patch(path, payload, cookieHeader) {
+  const headers = { "Content-Type": "application/json" };
+  if (cookieHeader) headers["Cookie"] = cookieHeader;
+  const res = await fetch(`${baseUrl}${path}`, {
+    method: "PATCH",
+    headers,
+    body: JSON.stringify(payload),
+  });
+  return { status: res.status, body: await res.json() };
+}
+
 // Extract Set-Cookie value from response headers
 function extractCookie(headers) {
   const raw = headers.get("set-cookie");
@@ -244,6 +255,49 @@ test("GET /api/auth/me — returns user with valid session", async () => {
   assert.equal(status, 200);
   assert.equal(body.user.email, "meuser@test.dev");
   assert.ok(!("password_hash" in body.user));
+});
+
+test("PATCH /api/auth/profile — requires authentication", async () => {
+  const { status, body } = await patch("/api/auth/profile", { fullName: "Updated Name" });
+  assert.equal(status, 401);
+  assert.match(body.error, /Authentication required/);
+});
+
+test("PATCH /api/auth/profile — updates only the authenticated user's name", async () => {
+  await post("/api/auth/register", {
+    fullName: "Profile User", identifier: "profileuser@test.dev",
+    password: "Password1!", confirmPassword: "Password1!", role: "patient",
+  });
+  const loginRes = await post("/api/auth/login", {
+    identifier: "profileuser@test.dev", password: "Password1!",
+  });
+  const cookie = extractCookie(loginRes.headers);
+
+  const updated = await patch("/api/auth/profile", { fullName: "  Updated Profile User  " }, cookie);
+  assert.equal(updated.status, 200);
+  assert.equal(updated.body.user.name, "Updated Profile User");
+  assert.equal(updated.body.user.email, "profileuser@test.dev");
+  assert.equal(updated.body.user.mobile, null);
+  assert.ok(!("password_hash" in updated.body.user));
+
+  const current = await get("/api/auth/me", cookie);
+  assert.equal(current.body.user.name, "Updated Profile User");
+});
+
+test("PATCH /api/auth/profile — rejects empty or overlong names", async () => {
+  await post("/api/auth/register", {
+    fullName: "Profile Validation", identifier: "profilevalidation@test.dev",
+    password: "Password1!", confirmPassword: "Password1!", role: "patient",
+  });
+  const loginRes = await post("/api/auth/login", {
+    identifier: "profilevalidation@test.dev", password: "Password1!",
+  });
+  const cookie = extractCookie(loginRes.headers);
+
+  const empty = await patch("/api/auth/profile", { fullName: "   " }, cookie);
+  const overlong = await patch("/api/auth/profile", { fullName: "a".repeat(101) }, cookie);
+  assert.equal(empty.status, 400);
+  assert.equal(overlong.status, 400);
 });
 
 // ---------------------------------------------------------------------------
