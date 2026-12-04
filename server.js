@@ -69,12 +69,37 @@ app.use(
  *
  * Converts a raw value from request.body into a number.
  *
- * Returns NaN for any value that is absent (undefined), explicitly null, or
- * an empty string "".  NaN fails every isBetween() check, producing a clear
- * 400 error instead of silently accepting zero.
+ * Returns NaN (which fails every isBetween() check) for:
+ *   - absent values: undefined, null
+ *   - empty string: ""
+ *   - whitespace-only strings: "  ", "\t", etc. — Number("  ") is 0, which
+ *     would silently pass range checks as if the user had entered zero
+ *   - non-numeric types that JavaScript coerces surprisingly:
+ *       true  → 1, false → 0, [7] → 7
+ *     Booleans, arrays, and objects are never valid wellness field values,
+ *     so reject them explicitly rather than relying on accident.
+ *
+ * Accepts:
+ *   - actual numbers:          7, 7.5
+ *   - numeric strings:         "7", "7.5"
+ *   - padded numeric strings:  "  7  " (Number() strips surrounding space)
  */
 function parseField(value) {
+  // Reject absent values and empty string.
   if (value === undefined || value === null || value === "") {
+    return NaN;
+  }
+  // Reject booleans — true coerces to 1, false to 0, both misleading.
+  if (typeof value === "boolean") {
+    return NaN;
+  }
+  // Reject arrays and objects — [7] coerces to 7, {} to NaN by accident.
+  // We want an explicit rejection, not a type-coercion lottery.
+  if (typeof value === "object") {
+    return NaN;
+  }
+  // Reject whitespace-only strings — Number("   ") is 0, not NaN.
+  if (typeof value === "string" && value.trim() === "") {
     return NaN;
   }
   return typeof value === "number" ? value : Number(value);
