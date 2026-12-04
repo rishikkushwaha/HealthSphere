@@ -1,10 +1,14 @@
 # HealthSphere
 
-HealthSphere is a college-project MVP for general wellness education. It accepts manual, fictional or anonymized entries and returns understandable, rule-based wellness guidance.
+HealthSphere is a college-project MVP for general health education. It accepts manual, fictional or anonymized entries and returns understandable, rule-based health context and wellness guidance.
 
 ## MVP scope
 
-- Manual entry for sleep, weekly activity, and water intake
+- Manual entry for BMI, sleep, weekly activity, and water intake
+- Standalone BMI, hydration and sleep-schedule tools
+- Guided breathing exercise and weekly educational challenge
+- Myth vs fact cards, did-you-know facts, searchable glossary and mini courses
+- Trusted public-health resources
 - Basic browser and server validation
 - Predefined wellness rules with clear explanations
 - User registration and session-based authentication (bcrypt + SQLite-backed sessions)
@@ -95,6 +99,7 @@ The `data/` directory and `data/healthsphere.db` SQLite database are created aut
 | `POST` | `/api/auth/register` | Create a new patient account            |
 | `POST` | `/api/auth/login`    | Sign in and receive a session cookie    |
 | `GET`  | `/api/auth/me`       | Return the authenticated user's profile |
+| `PATCH` | `/api/auth/profile` | Update the authenticated user's name only |
 | `POST` | `/api/auth/logout`   | Destroy the current session             |
 
 **Register** — `POST /api/auth/register`
@@ -127,9 +132,54 @@ A session cookie (`connect.sid`) is set on success.
 
 No request body. Requires the session cookie from login. Returns the current user's public profile.
 
+**Profile update** — `PATCH /api/auth/profile`
+
+Requires the session cookie from login. Accepts `{"fullName":"Jane Smith"}` and returns the updated public profile. Email and mobile number are read-only through this endpoint; passwords are never returned.
+
 **Logout** — `POST /api/auth/logout`
 
 No request body. Destroys the server-side session.
+
+### Health analysis (public — no login required)
+
+| Method | Path                 | Description                                             |
+| ------ | -------------------- | ------------------------------------------------------- |
+| `POST` | `/api/health-analysis` | Return BMI and age-aware wellness context with sources |
+
+```json
+{
+  "age": 28,
+  "heightValue": 170,
+  "heightUnit": "cm",
+  "weightValue": 70,
+  "weightUnit": "kg",
+  "sleepHours": 7.5,
+  "activityMinutes": 150,
+  "waterGlasses": 8
+}
+```
+
+Height units are `cm` or `in`; weight units are `kg` or `lb`. BMI categories are only applied from age 20. For ages 13–19, the response gives the BMI calculation without an adult category because CDC child and teen interpretation uses sex-specific BMI-for-age percentiles. Sleep and activity context varies by age; the check-in does not measure activity intensity, sleep quality, or hydration status. The endpoint is stateless and does not store health data.
+
+### Stateless health tools
+
+| Method | Path | Description |
+| ------ | ---- | ----------- |
+| `POST` | `/api/tools/bmi` | Calculate BMI and return age-appropriate adult or youth context |
+| `POST` | `/api/tools/hydration` | Return a clearly limited weight-based hydration estimate |
+| `POST` | `/api/tools/sleep-schedule` | Calculate a suggested bedtime from wake time and target duration |
+
+### Vitals analysis and monitoring
+
+| Method | Path | Description |
+| ------ | ---- | ----------- |
+| `POST` | `/api/vitals-analysis` | Validate one reading and return source-linked context and range status; never stores the reading |
+
+Supported `type` values are `bloodPressure`, `bloodSugar`, `heartRate`, `spo2`, `temperature`, and `respiratoryRate`. Include an ISO `recordedAt` timestamp. Blood glucose requires `unit` (`mg/dL` or `mmol/L`) and a context (`fasting`, `beforeMeal`, `afterMeal`, or `random`). Heart rate and respiratory rate require `resting` or `afterActivity`. Temperature requires a unit (`°C` or `°F`), measurement site and activity context (`resting` or `afterActivity`). `age` is optional and is only used when a source requires age context.
+
+HealthSphere keeps entered readings in browser page memory only. They are not written to the server or database, and are lost when the page is refreshed or closed. The weekly CSV is generated from readings still in the current page session. It reports the rolling seven-day window, keeps glucose contexts separate and does not calculate clinical averages. Weight history is not currently collected and is marked unavailable in the report.
+
+Reference comparisons are educational and cannot diagnose a condition. For home glucose readings, HealthSphere does not apply laboratory diagnostic thresholds as personal targets. SpO2 uses the general 95–100% range and escalation guidance described by MedlinePlus, with caveats for personal targets, lung disease, elevation and device accuracy. Serious symptoms warrant urgent medical attention even if a number appears reassuring.
 
 ### Wellness check (public — no login required)
 
@@ -146,7 +196,7 @@ No request body. Destroys the server-side session.
 }
 ```
 
-Returns a list of wellness insights and a disclaimer. No data is stored.
+Returns three age-aware wellness insights and a disclaimer. No data is stored.
 
 ## Notes
 
