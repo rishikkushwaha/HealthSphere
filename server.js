@@ -1,42 +1,51 @@
 "use strict";
 
-// Load environment variables from .env before any other module reads process.env.
-// In production, variables are injected by the platform; dotenv is a no-op there.
-require("dotenv").config();
-
 const express        = require("express");
 const path           = require("path");
 const bcrypt         = require("bcrypt");
 const session        = require("express-session");
-const db             = require("./db/database");
 const BetterSQLite3Store = require("./db/session-store");
 
 // ---------------------------------------------------------------------------
-// Environment
+// App factory
+// ---------------------------------------------------------------------------
+//
+// createApp(db, sessionSecret, options) builds and returns the configured
+// Express application without binding to any port.  Keeping construction and
+// listening separate lets tests import the app, inject an in-memory database,
+// and bind to an OS-assigned port without touching data/healthsphere.db.
+//
+// options:
+//   bcryptRounds {number} – override the bcrypt cost factor.
+//                           Tests set this to 1 for speed; production always
+//                           uses BCRYPT_ROUNDS (12).  Never pass a low value
+//                           outside of the test environment.
+
+function createApp(db, sessionSecret, options = {}) {
+
+const app = express();
+
+// ---------------------------------------------------------------------------
+// Auth helpers
 // ---------------------------------------------------------------------------
 
-const app  = express();
-const port = process.env.PORT || 3000;
+/**
+ * Validation constants shared by register and login.
+ *
+ * EMAIL_RE  – RFC-5322-lite: local-part @ domain.tld. Applied to the
+ *             lowercased identifier so casing doesn't affect detection.
+ * MOBILE_RE – E.164-compatible: optional + then 7–15 digits.
+ * BCRYPT_ROUNDS – cost factor 12 (~300 ms per hash on commodity hardware).
+ */
+const EMAIL_RE      = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const MOBILE_RE     = /^\+?[0-9]{7,15}$/;
+const BCRYPT_ROUNDS = typeof options.bcryptRounds === "number" ? options.bcryptRounds : 12;
+// bcrypt silently ignores bytes beyond position 72 (Blowfish key-schedule limit).
+// Passwords are compared against their UTF-8 byte representation, so this limit
+// must be checked in bytes, not characters.  Buffer.byteLength handles multi-byte
+// characters correctly (e.g. a single '€' is 3 bytes).
+const BCRYPT_MAX_BYTES = 72;
 
-// SESSION_SECRET must be set in the environment (.env in development,
-// a secrets manager or platform env var in production).
-// The server refuses to start without it so the mistake is caught early
-// rather than silently falling back to an insecure default.
-const SESSION_SECRET = process.env.SESSION_SECRET;
-if (!SESSION_SECRET) {
-  console.error(
-    "ERROR: SESSION_SECRET environment variable is not set.\n" +
-    "Copy .env.example to .env, fill in SESSION_SECRET, then restart."
-  );
-  process.exit(1);
-}
-
-// ---------------------------------------------------------------------------
-// Core middleware
-// ---------------------------------------------------------------------------
-
-app.use(express.json());
-app.use(express.static(path.join(__dirname, "public")));
 
 // ---------------------------------------------------------------------------
 // Session middleware
@@ -45,7 +54,7 @@ app.use(express.static(path.join(__dirname, "public")));
 app.use(
   session({
     store:             new BetterSQLite3Store(db),
-    secret:            SESSION_SECRET,
+    secret:            sessionSecret,
     resave:            false,
     saveUninitialized: false,
     cookie: {
@@ -59,6 +68,13 @@ app.use(
     },
   })
 );
+
+// ---------------------------------------------------------------------------
+// Core middleware
+// ---------------------------------------------------------------------------
+
+app.use(express.json());
+app.use(express.static(path.join(__dirname, "public")));
 
 // ---------------------------------------------------------------------------
 // Helper functions – wellness-check
@@ -125,27 +141,6 @@ function isWholeNumber(value) {
 function isHalfIncrement(value) {
   return Number.isFinite(value) && (value * 2) % 1 === 0;
 }
-
-// ---------------------------------------------------------------------------
-// Auth helpers
-// ---------------------------------------------------------------------------
-
-/**
- * Validation constants shared by register and login.
- *
- * EMAIL_RE  – RFC-5322-lite: local-part @ domain.tld. Applied to the
- *             lowercased identifier so casing doesn't affect detection.
- * MOBILE_RE – E.164-compatible: optional + then 7–15 digits.
- * BCRYPT_ROUNDS – cost factor 12 (~300 ms per hash on commodity hardware).
- */
-const EMAIL_RE      = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const MOBILE_RE     = /^\+?[0-9]{7,15}$/;
-const BCRYPT_ROUNDS = 12;
-// bcrypt silently ignores bytes beyond position 72 (Blowfish key-schedule limit).
-// Passwords are compared against their UTF-8 byte representation, so this limit
-// must be checked in bytes, not characters.  Buffer.byteLength handles multi-byte
-// characters correctly (e.g. a single '€' is 3 bytes).
-const BCRYPT_MAX_BYTES = 72;
 
 /**
  * requireAuth
@@ -517,6 +512,47 @@ app.use((err, request, response, next) => {
   return response.status(500).json({ error: "An unexpected error occurred." });
 });
 
-app.listen(port, () => {
-  console.log(`HealthSphere is running at http://localhost:${port}`);
-});
+  return app;
+
+} // end createApp
+
+// ---------------------------------------------------------------------------
+// Module export — used by tests
+// ---------------------------------------------------------------------------
+
+module.exports = { createApp };
+
+// ---------------------------------------------------------------------------
+// Entrypoint — only runs when invoked directly (npm start / node server.js)
+// ---------------------------------------------------------------------------
+//
+// Guards the startup side-effects (dotenv, SESSION_SECRET check, listen) so
+// that require('./server') in tests does not start a server or open a file DB.
+
+if (require.main === module) {
+  // Load environment variables from .env before anything reads process.env.
+  // In production, variables are injected by the platform; dotenv is a no-op.
+  require("dotenv").config();
+
+  const dbModule = require("./db/database");
+
+  // SESSION_SECRET must be set in the environment (.env in development,
+  // a secrets manager or platform env var in production).
+  // The server refuses to start without it so the mistake is caught early
+  // rather than silently falling back to an insecure default.
+  const SESSION_SECRET = process.env.SESSION_SECRET;
+  if (!SESSION_SECRET) {
+    console.error(
+      "ERROR: SESSION_SECRET environment variable is not set.\n" +
+      "Copy .env.example to .env, fill in SESSION_SECRET, then restart."
+    );
+    process.exit(1);
+  }
+
+  const port = process.env.PORT || 3000;
+  const app  = createApp(dbModule, SESSION_SECRET);
+
+  app.listen(port, () => {
+    console.log(`HealthSphere is running at http://localhost:${port}`);
+  });
+}

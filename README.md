@@ -22,6 +22,33 @@ node --version
 npm --version
 ```
 
+### Windows
+
+This project depends on `better-sqlite3` and `bcrypt`, both of which include
+native binaries compiled for Windows (`win32-x64` and `win32-arm64`).
+
+**Most users do not need a C++ compiler.** When you run `npm install`, the
+package manager downloads a prebuilt binary that matches your Node.js version
+and architecture. No additional tooling is required as long as a compatible
+prebuilt is available.
+
+**If installation falls back to compiling from source** (for example, if you
+are using an unusual Node.js build or a future version not yet covered by the
+prebuilts), you will need:
+
+- **Visual Studio 2022** (Community edition is free) with the
+  **Desktop development with C++** workload, **or**
+- The standalone **Build Tools for Visual Studio 2022** (smaller download)
+  with the same workload selected during installation.
+
+Install Build Tools: <https://visualstudio.microsoft.com/downloads/#build-tools-for-visual-studio-2022>
+
+You can also install the prerequisite via the official Node.js Windows
+installer — check **Automatically install the necessary tools** on the
+_Tools for Native Modules_ step.
+
+After installing the build tools, re-run `npm install` in the project directory.
+
 ## Local setup
 
 **1. Install dependencies**
@@ -63,12 +90,12 @@ The `data/` directory and `data/healthsphere.db` SQLite database are created aut
 
 ### Authentication
 
-| Method | Path | Description |
-|--------|------|-------------|
-| `POST` | `/api/auth/register` | Create a new patient account |
-| `POST` | `/api/auth/login` | Sign in and receive a session cookie |
-| `GET` | `/api/auth/me` | Return the authenticated user's profile |
-| `POST` | `/api/auth/logout` | Destroy the current session |
+| Method | Path                 | Description                             |
+| ------ | -------------------- | --------------------------------------- |
+| `POST` | `/api/auth/register` | Create a new patient account            |
+| `POST` | `/api/auth/login`    | Sign in and receive a session cookie    |
+| `GET`  | `/api/auth/me`       | Return the authenticated user's profile |
+| `POST` | `/api/auth/logout`   | Destroy the current session             |
 
 **Register** — `POST /api/auth/register`
 
@@ -106,8 +133,8 @@ No request body. Destroys the server-side session.
 
 ### Wellness check (public — no login required)
 
-| Method | Path | Description |
-|--------|------|-------------|
+| Method | Path                  | Description                               |
+| ------ | --------------------- | ----------------------------------------- |
 | `POST` | `/api/wellness-check` | Submit wellness data and receive guidance |
 
 ```json
