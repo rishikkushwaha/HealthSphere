@@ -11,7 +11,7 @@
 ### 1.1 Adult Sleep Duration
 - **Recommendation:** Aim for **7 or more hours** of good-quality sleep per night (7–9 hours for adults aged 61–64; 7–8 hours for adults aged 65+).
 - **Intended population:** General adult population (ages 18+).
-- **Simple explanation:** Most college students and adults need at least 7 hours of uninterrupted sleep each night to stay focused, support mood, and keep daily energy steady. Regularly getting less than 7 hours is considered insufficient sleep.
+- **Simple explanation:** Most college students and adults need 7 or more hours of sleep per night to stay focused, support mood, and keep daily energy steady. Regularly getting less than 7 hours is considered insufficient sleep.
 - **Source organisation:** Centers for Disease Control and Prevention (CDC)
 - **Direct reference URL:** https://www.cdc.gov/sleep/about/index.html
 - **Limitations or exceptions:** Individual sleep needs can vary slightly. Teens (13–17 years) generally need more sleep (8–10 hours). People with shift work, sleep disorders, or medical conditions should consult a qualified healthcare professional rather than relying on general targets.
@@ -41,9 +41,9 @@
 ## 3. General Hydration Guidance
 
 ### 3.1 Daily Fluid Intake
-- **Recommendation:** Aim for **6 to 8 cups or glasses** of fluid per day, drinking regularly throughout the day so urine stays a clear, pale yellow colour.
+- **Recommendation:** Aim for **6 to 8 cups or glasses** of **total fluids** per day (not water alone), drinking regularly throughout the day so urine stays a clear, pale yellow colour.
 - **Intended population:** General adult and young-adult population.
-- **Simple explanation:** Plain water is the simplest choice, but lower-fat milk, unsweetened plant drinks, tea, coffee (in moderation), and water-rich foods (like fruits and vegetables) also count toward your daily fluids. Try not to wait until you feel very thirsty.
+- **Simple explanation:** This 6–8 glasses target refers to your total daily fluids, not plain water alone. Plain water is the simplest choice, but lower-fat milk, unsweetened plant drinks, tea, coffee (in moderation), and water-rich foods (like fruits and vegetables) also count toward your daily fluids. Try not to wait until you feel very thirsty.
 - **Source organisation:** National Health Service (NHS)
 - **Direct reference URL:** https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/water-drinks-nutrition/
 - **Limitations or exceptions:** 6–8 glasses is a general guide, not a strict rule for everyone. You may need more fluids in hot weather, during long exercise, when pregnant/breastfeeding, or during illness (e.g., fever). Conversely, people with certain kidney, heart, or fluid-restriction conditions must follow their doctor's specific limits.
@@ -58,7 +58,7 @@
 - **Simple explanation:** Adding a variety of fresh, frozen, or unsweetened canned fruits and vegetables to meals and snacks gives your body fiber, vitamins, and minerals while naturally crowding out overly sugary or salty snacks.
 - **Source organisation:** World Health Organization (WHO)
 - **Direct reference URL:** https://www.who.int/news-room/fact-sheets/detail/healthy-diet
-- **Limitations or exceptions:** Fruit juices contain free sugars, so whole fruits are preferred. People with specific dietary allergies, digestive conditions, or medical nutrition plans should follow tailored advice.
+- **Limitations or exceptions:** Fruit juices contain free sugars, so whole fruits are preferred. People with specific dietary allergies, digestive conditions, or medical nutrition plans should follow tailored advice. *(Note: Fruit and vegetable recommendations are not yet part of the application's input form.)*
 
 ### 4.2 Limiting Sugary Drinks
 - **Recommendation:** Swap sugary drinks for water, sugar-free, or no-added-sugar options, and limit fruit juice/smoothies to **one small glass (150 ml) per day** with a meal.
