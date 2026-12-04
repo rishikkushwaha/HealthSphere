@@ -211,6 +211,9 @@
                   role="tab"
                   aria-selected="false"
                   data-role="doctor"
+                  disabled
+                  aria-disabled="true"
+                  title="Doctor / Hospital accounts are not supported in this MVP"
                 >
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3" />
@@ -388,6 +391,9 @@
                   role="tab"
                   aria-selected="false"
                   data-role="doctor"
+                  disabled
+                  aria-disabled="true"
+                  title="Doctor / Hospital accounts are not supported in this MVP"
                 >
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3" />
@@ -453,7 +459,7 @@
                       name="password"
                       type="password"
                       autocomplete="new-password"
-                      placeholder="Create a password (min. 6 characters)"
+                      placeholder="Create a password (min. 8 characters)"
                       required
                     />
                     <button
@@ -525,14 +531,20 @@
       <div class="wellness-shell">
         <header class="wellness-header">
           <div>
-            <span class="mvp-pill">Active MVP Feature</span>
+            <div class="session-status-row" id="session-bar">
+              <span class="mvp-pill" id="session-badge">Guest Access</span>
+              <span class="signed-in-text" id="user-greeting" hidden></span>
+            </div>
             <h2 id="wellness-title">Weekly Wellness Check Dashboard</h2>
             <p>
               Enter fictional or anonymized information to receive general, rule-based wellness guidance.
               This tool does not save your data and is not a medical diagnosis tool.
             </p>
           </div>
-          <a href="#auth-view" class="btn-outline">Back to Top ↑</a>
+          <div class="header-actions">
+            <a href="#auth-view" class="btn-outline" id="back-to-top-link">Back to Top ↑</a>
+            <button type="button" class="btn-outline" id="logout-btn" hidden>Log Out</button>
+          </div>
         </header>
 
         <div class="metric-strip" aria-label="Entered wellness summary">

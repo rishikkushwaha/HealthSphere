@@ -340,8 +340,13 @@ body {
   box-shadow: 0 4px 12px rgba(10, 92, 208, 0.32);
 }
 
-.role-tab:not(.is-active):hover {
+.role-tab:not(.is-active):not(:disabled):hover {
   background: #f4f7fb;
+}
+
+.role-tab:disabled {
+  opacity: 0.56;
+  cursor: not-allowed;
 }
 
 /* Form Fields */
@@ -676,15 +681,40 @@ body {
   margin-bottom: 18px;
 }
 
+.session-status-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
 .mvp-pill {
   display: inline-block;
-  margin-bottom: 8px;
   padding: 5px 12px;
   border-radius: 999px;
   background: #e3efff;
   color: #0b5ed7;
   font-size: 0.76rem;
   font-weight: 700;
+}
+
+.mvp-pill.is-authenticated {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.signed-in-text {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
 }
 
 .wellness-header h2 {

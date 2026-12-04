@@ -1,7 +1,13 @@
+const authView = document.querySelector("#auth-view");
 const loginView = document.querySelector("#login-view");
 const registerView = document.querySelector("#register-view");
 const openRegisterLink = document.querySelector("#open-register-link");
 const backToLoginLink = document.querySelector("#back-to-login-link");
+
+const sessionBadge = document.querySelector("#session-badge");
+const userGreeting = document.querySelector("#user-greeting");
+const backToTopLink = document.querySelector("#back-to-top-link");
+const logoutBtn = document.querySelector("#logout-btn");
 
 const loginForm = document.querySelector("#login-form");
 const loginIdentifierInput = document.querySelector("#login-identifier");
@@ -34,8 +40,7 @@ const metricSleep = document.querySelector("#metric-sleep");
 const metricActivity = document.querySelector("#metric-activity");
 const metricWater = document.querySelector("#metric-water");
 
-let loginRole = "patient";
-let registerRole = "patient";
+const MVP_ROLE = "patient";
 
 function showFeedback(element, message, type = "error") {
   element.textContent = message;
@@ -48,34 +53,43 @@ function clearFeedback(element) {
   element.textContent = "";
 }
 
-function setupRoleSwitch(containerSelector, onSelect) {
-  const tabs = document.querySelectorAll(`${containerSelector} .role-tab`);
-  tabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      const role = tab.dataset.role === "doctor" ? "doctor" : "patient";
-      tabs.forEach((item) => {
-        const isSelected = item === tab;
-        item.classList.toggle("is-active", isSelected);
-        item.setAttribute("aria-selected", String(isSelected));
-      });
-      onSelect(role);
-    });
-  });
+function extractUser(data) {
+  if (!data || typeof data !== "object") return null;
+  const candidate = data.user && typeof data.user === "object" ? data.user : data;
+  if (candidate && (candidate.id || candidate.name || candidate.email || candidate.mobile)) {
+    return {
+      id: candidate.id,
+      name: candidate.name || "",
+      email: candidate.email || "",
+      mobile: candidate.mobile || "",
+    };
+  }
+  return null;
 }
 
-setupRoleSwitch("#login-view", (role) => {
-  loginRole = role;
-  loginIdentifierInput.placeholder =
-    role === "doctor" ? "Enter hospital email or doctor ID" : "Enter your email or mobile number";
-  clearFeedback(loginFeedback);
-});
+function setAuthenticatedUser(user) {
+  const displayName = user.name || user.email || user.mobile || "Patient";
+  const contact = user.email || user.mobile;
+  const contactSuffix = contact && contact !== displayName ? ` (${contact})` : "";
 
-setupRoleSwitch("#register-view", (role) => {
-  registerRole = role;
-  registerIdentifierInput.placeholder =
-    role === "doctor" ? "Enter hospital email or doctor ID" : "Enter your email or mobile number";
-  clearFeedback(registerFeedback);
-});
+  sessionBadge.textContent = "Signed In";
+  sessionBadge.classList.add("is-authenticated");
+  userGreeting.textContent = `Signed in as ${displayName}${contactSuffix}`;
+  userGreeting.hidden = false;
+  logoutBtn.hidden = false;
+  backToTopLink.hidden = true;
+  authView.hidden = true;
+}
+
+function setGuestState() {
+  sessionBadge.textContent = "Guest Access";
+  sessionBadge.classList.remove("is-authenticated");
+  userGreeting.textContent = "";
+  userGreeting.hidden = true;
+  logoutBtn.hidden = true;
+  backToTopLink.hidden = false;
+  authView.hidden = false;
+}
 
 document.querySelectorAll(".toggle-password").forEach((button) => {
   button.addEventListener("click", () => {
@@ -123,6 +137,7 @@ forgotBtn.addEventListener("click", () => {
 async function postAuthEndpoint(url, payload) {
   const response = await fetch(url, {
     method: "POST",
+    credentials: "include",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
   });
@@ -142,6 +157,33 @@ async function postAuthEndpoint(url, payload) {
   }
 
   return data;
+}
+
+async function restoreSession() {
+  try {
+    const response = await fetch("/api/auth/me", {
+      method: "GET",
+      credentials: "include",
+    });
+
+    const contentType = response.headers.get("content-type") || "";
+    if (!response.ok || !contentType.includes("application/json")) {
+      setGuestState();
+      return false;
+    }
+
+    const data = await response.json();
+    const user = extractUser(data);
+    if (user) {
+      setAuthenticatedUser(user);
+      return true;
+    }
+  } catch {
+    // Keep guest access available if session check fails.
+  }
+
+  setGuestState();
+  return false;
 }
 
 loginForm.addEventListener("submit", async (event) => {
@@ -166,13 +208,24 @@ loginForm.addEventListener("submit", async (event) => {
   loginBtn.disabled = true;
 
   try {
-    const data = await postAuthEndpoint("/api/login", {
-      role: loginRole,
+    const data = await postAuthEndpoint("/api/auth/login", {
+      role: MVP_ROLE,
       identifier,
       password,
       remember: document.querySelector("#remember-me").checked,
     });
 
+    const user = extractUser(data);
+    if (user) {
+      setAuthenticatedUser(user);
+    } else {
+      const hasSession = await restoreSession();
+      if (!hasSession) {
+        throw new Error("Login succeeded, but the session could not be verified. Please try again.");
+      }
+    }
+
+    loginPasswordInput.value = "";
     showFeedback(loginFeedback, data.message || "Signed in successfully.", "success");
     wellnessDashboard.scrollIntoView({ behavior: "smooth" });
   } catch (error) {
@@ -203,8 +256,8 @@ registerForm.addEventListener("submit", async (event) => {
     return;
   }
 
-  if (password.length < 6) {
-    showFeedback(registerFeedback, "Password must be at least 6 characters.");
+  if (password.length < 8) {
+    showFeedback(registerFeedback, "Password must be at least 8 characters.");
     registerPasswordInput.focus();
     return;
   }
@@ -218,24 +271,48 @@ registerForm.addEventListener("submit", async (event) => {
   registerBtn.disabled = true;
 
   try {
-    const data = await postAuthEndpoint("/api/register", {
-      role: registerRole,
+    const data = await postAuthEndpoint("/api/auth/register", {
+      role: MVP_ROLE,
       fullName,
       identifier,
       password,
+      confirmPassword,
     });
 
-    showFeedback(
-      registerFeedback,
-      data.message || "Account created! You can now log in.",
-      "success",
-    );
+    const hasSession = await restoreSession();
+    if (!hasSession) {
+      showFeedback(
+        registerFeedback,
+        data.message || "Account created! You can now log in.",
+        "success",
+      );
+    }
   } catch (error) {
     showFeedback(registerFeedback, error.message, error.notConnected ? "info" : "error");
   } finally {
     registerBtn.disabled = false;
   }
 });
+
+logoutBtn.addEventListener("click", async () => {
+  logoutBtn.disabled = true;
+  try {
+    await fetch("/api/auth/logout", {
+      method: "POST",
+      credentials: "include",
+    });
+  } catch {
+    // Reset client UI state even if network request fails.
+  } finally {
+    logoutBtn.disabled = false;
+    setGuestState();
+    loginPasswordInput.value = "";
+    clearFeedback(loginFeedback);
+    clearFeedback(registerFeedback);
+  }
+});
+
+restoreSession();
 
 function updateMetricPreview() {
   metricSleep.textContent = sleepInput.value !== "" ? `${sleepInput.value} hrs/night` : "— hrs/night";
