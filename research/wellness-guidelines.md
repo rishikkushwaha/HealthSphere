@@ -16,14 +16,6 @@
 - **Direct reference URL:** https://www.cdc.gov/sleep/about/index.html
 - **Limitations or exceptions:** Individual sleep needs can vary slightly. Teens (13–17 years) generally need more sleep (8–10 hours). People with shift work, sleep disorders, or medical conditions should consult a qualified healthcare professional rather than relying on general targets.
 
-### 1.2 Sleep Hygiene & Consistency
-- **Recommendation:** Keep a **consistent bedtime and wake-up time** every day (including weekends), turn off electronic screens **30–60 minutes before bed**, and avoid caffeine in the afternoon and evening.
-- **Intended population:** General adult and college-student population.
-- **Simple explanation:** Going to bed and waking up at roughly the same time trains your body's internal clock, making it easier to fall asleep and wake up refreshed. Keeping phones/laptops off before bed and skipping late-day coffee or energy drinks helps your brain wind down naturally.
-- **Source organisation:** Centers for Disease Control and Prevention (CDC)
-- **Direct reference URL:** https://www.cdc.gov/sleep/about/index.html
-- **Limitations or exceptions:** Late-night study schedules, shift work, or shared dorm environments can make strict routines harder—focus on small, realistic improvements rather than perfection. *(Note: Sleep hygiene habits are not yet part of the application's input form.)*
-
 ---
 
 ## 2. Weekly Physical Activity Recommendations
