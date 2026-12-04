@@ -29,8 +29,8 @@ body {
   display: none !important;
 }
 
-/* Main Split Card Viewport */
-.auth-viewport {
+/* Main Split Dashboard Frame */
+.page-viewport {
   min-height: 100vh;
   display: flex;
   align-items: center;
@@ -38,11 +38,11 @@ body {
   padding: 20px;
 }
 
-.auth-card {
-  width: min(1040px, 100%);
+.dashboard-card {
+  width: min(1100px, 100%);
   min-height: 640px;
   display: grid;
-  grid-template-columns: 45% 55%;
+  grid-template-columns: 42% 58%;
   background: #ffffff;
   border-radius: 22px;
   overflow: hidden;
@@ -97,7 +97,7 @@ body {
 
 .brand-name {
   margin: 0;
-  font-size: 1.7rem;
+  font-size: 1.68rem;
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.15;
@@ -109,17 +109,16 @@ body {
   font-size: 0.84rem;
   font-weight: 400;
   color: #bfd7f7;
-  letter-spacing: 0.005em;
 }
 
-/* Center AI Sphere Graphic */
+/* Center Sphere Graphic */
 .hero-graphic {
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 360px;
-  height: 270px;
-  margin: 6px auto;
+  max-width: 350px;
+  height: 264px;
+  margin: 8px auto;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -135,8 +134,8 @@ body {
 
 .sphere-core {
   position: relative;
-  width: 162px;
-  height: 162px;
+  width: 158px;
+  height: 158px;
   border-radius: 50%;
   box-shadow:
     0 0 42px rgba(56, 189, 248, 0.52),
@@ -153,8 +152,8 @@ body {
 
 .orbit-node {
   position: absolute;
-  width: 50px;
-  height: 50px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
   display: grid;
   place-items: center;
@@ -168,31 +167,31 @@ body {
 }
 
 .orbit-node svg {
-  width: 23px;
-  height: 23px;
+  width: 22px;
+  height: 22px;
 }
 
-.node-report {
+.node-insights {
   top: 12px;
   left: 31%;
 }
 
-.node-stethoscope {
+.node-activity {
   top: 76px;
   left: 14px;
 }
 
-.node-lab {
+.node-water {
   bottom: 14px;
   left: 34px;
 }
 
-.node-pill {
+.node-sleep {
   top: 26px;
-  right: 36px;
+  right: 34px;
 }
 
-.node-kit {
+.node-shield {
   bottom: 54px;
   right: 12px;
 }
@@ -207,7 +206,7 @@ body {
   }
 }
 
-/* Left Panel Bottom Copy */
+/* Left Bottom Copy */
 .brand-copy {
   position: relative;
   z-index: 2;
@@ -215,16 +214,15 @@ body {
 
 .hero-headline {
   margin: 0 0 18px;
-  font-size: clamp(1.75rem, 2.5vw, 2.05rem);
+  font-size: clamp(1.72rem, 2.4vw, 2.02rem);
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.02em;
   color: #ffffff;
 }
 
-.ai-accent {
+.accent-soft {
   color: #8cb6eb;
-  font-weight: 700;
 }
 
 .feature-list {
@@ -239,8 +237,7 @@ body {
   display: flex;
   align-items: center;
   gap: 11px;
-  font-size: 0.93rem;
-  font-weight: 400;
+  font-size: 0.92rem;
   color: #e6f0ff;
 }
 
@@ -261,99 +258,94 @@ body {
   height: 13px;
 }
 
-/* Right Login Form Panel */
-.form-panel {
+/* Right Wellness Workspace Panel */
+.workspace-panel {
   background: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 38px 46px;
+  padding: 36px 42px;
 }
 
-.form-container {
+.workspace-container {
   width: 100%;
-  max-width: 410px;
+  max-width: 520px;
 }
 
-.form-header {
-  text-align: center;
-  margin-bottom: 22px;
+.workspace-header {
+  margin-bottom: 18px;
 }
 
-.form-header h2 {
+.mvp-pill {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #eaf3ff;
+  color: #0b5ed7;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.workspace-header h2 {
   margin: 0;
-  font-size: 1.85rem;
+  font-size: 1.8rem;
   font-weight: 700;
   color: var(--text-dark);
   letter-spacing: -0.02em;
 }
 
-.form-header p {
+.workspace-header p {
   margin: 6px 0 0;
   font-size: 0.92rem;
-  color: #334155;
+  color: var(--text-muted);
+  line-height: 1.5;
 }
 
-.brand-inline {
-  color: var(--blue-link);
-  font-weight: 600;
-}
-
-/* Role Switcher Pill */
-.role-switch {
+/* Metric Preview Strip */
+.metric-strip {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  background: #ffffff;
-  border: 1px solid #e7edf5;
-  border-radius: 999px;
-  padding: 3px;
-  margin-bottom: 24px;
-  box-shadow: 0 6px 18px rgba(15, 35, 70, 0.08);
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
 }
 
-.role-tab {
-  appearance: none;
-  border: 0;
-  background: transparent;
-  color: #1e293b;
-  font-family: inherit;
-  font-size: 0.88rem;
-  font-weight: 600;
+.metric-chip {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
   padding: 10px 12px;
-  border-radius: 999px;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.role-tab svg {
-  width: 18px;
-  height: 18px;
-  flex-shrink: 0;
+.metric-label {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
-.role-tab.is-active {
-  background: linear-gradient(180deg, #167ef3 0%, #0555c7 100%);
-  color: #ffffff;
-  box-shadow: 0 4px 12px rgba(10, 92, 208, 0.32);
+.metric-value {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--text-dark);
 }
 
-.role-tab:not(.is-active):hover {
-  background: #f4f7fb;
-}
-
-/* Form Fields */
-.field-group {
-  margin-bottom: 16px;
+/* Form Grid */
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
 }
 
 .field-group label {
   display: block;
-  margin-bottom: 7px;
-  font-size: 0.86rem;
+  margin-bottom: 6px;
+  font-size: 0.84rem;
   font-weight: 700;
   color: #1e293b;
 }
@@ -366,9 +358,9 @@ body {
 
 .input-icon {
   position: absolute;
-  left: 14px;
-  width: 18px;
-  height: 18px;
+  left: 13px;
+  width: 17px;
+  height: 17px;
   color: #64748b;
   display: grid;
   place-items: center;
@@ -382,8 +374,8 @@ body {
 
 .input-wrapper input {
   width: 100%;
-  height: 45px;
-  padding: 0 42px;
+  height: 44px;
+  padding: 0 14px 0 38px;
   border: 1px solid #dbe4ef;
   border-radius: 10px;
   background: #f8fafc;
@@ -404,129 +396,23 @@ body {
   box-shadow: 0 0 0 3px rgba(13, 108, 232, 0.14);
 }
 
-.toggle-password {
-  position: absolute;
-  right: 10px;
-  width: 30px;
-  height: 30px;
-  border: 0;
-  background: transparent;
-  color: #64748b;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  border-radius: 6px;
-  padding: 0;
-}
-
-.toggle-password:hover {
-  color: #1e293b;
-  background: #eef2f6;
-}
-
-.toggle-password svg {
-  width: 18px;
-  height: 18px;
-}
-
-/* Remember & Forgot Row */
-.form-options {
+/* Action Buttons */
+.form-actions {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  margin: 14px 0 20px;
-  font-size: 0.86rem;
+  gap: 12px;
+  margin-top: 20px;
 }
 
-.checkbox-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: #334155;
-  font-weight: 500;
-  cursor: pointer;
-  user-select: none;
-  position: relative;
-}
-
-.checkbox-label input {
-  position: absolute;
-  opacity: 0;
-  width: 16px;
-  height: 16px;
-  margin: 0;
-  cursor: pointer;
-}
-
-.custom-checkbox {
-  width: 17px;
-  height: 17px;
-  border-radius: 4px;
-  border: 1.5px solid #94a3b8;
-  background: #ffffff;
-  color: transparent;
-  display: grid;
-  place-items: center;
-  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
-}
-
-.custom-checkbox svg {
-  width: 12px;
-  height: 12px;
-}
-
-.checkbox-label input:checked + .custom-checkbox {
-  border-color: var(--blue-link);
-  background: #f0f6ff;
-  color: var(--blue-link);
-}
-
-.checkbox-label input:focus-visible + .custom-checkbox {
-  box-shadow: 0 0 0 3px rgba(20, 99, 214, 0.2);
-}
-
-.link-action {
-  color: var(--blue-link);
-  text-decoration: none;
-  font-weight: 600;
-}
-
-.link-action:hover {
-  text-decoration: underline;
-}
-
-/* Feedback Message */
-.form-feedback {
-  margin: 0 0 14px;
-  padding: 10px 12px;
-  border-radius: 9px;
-  font-size: 0.84rem;
-  font-weight: 500;
-  line-height: 1.4;
-}
-
-.form-feedback.is-error {
-  background: #fef2f2;
-  color: #b91c1c;
-  border: 1px solid #fecaca;
-}
-
-.form-feedback.is-info {
-  background: #eff6ff;
-  color: #1d4ed8;
-  border: 1px solid #bfdbfe;
-}
-
-/* Primary Log In Button */
-.btn-login {
-  width: 100%;
+.btn-primary {
+  flex: 1;
   height: 46px;
   border: 0;
   border-radius: 999px;
   background: linear-gradient(180deg, #167df2 0%, #0554c6 100%);
   color: #ffffff;
   font-family: inherit;
-  font-size: 0.96rem;
+  font-size: 0.94rem;
   font-weight: 600;
   cursor: pointer;
   display: inline-flex;
@@ -537,215 +423,123 @@ body {
   transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
 }
 
-.btn-login svg {
+.btn-primary svg {
   width: 18px;
   height: 18px;
 }
 
-.btn-login:hover {
+.btn-primary:hover {
   filter: brightness(1.04);
   box-shadow: 0 10px 24px rgba(10, 88, 202, 0.35);
 }
 
-.btn-login:active {
+.btn-primary:active {
   transform: translateY(1px);
 }
 
-.btn-login:disabled {
+.btn-primary:disabled {
   opacity: 0.7;
   cursor: wait;
 }
 
-/* Divider */
-.divider {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 20px 0 16px;
-  color: #475569;
-  font-size: 0.82rem;
-}
-
-.divider::before,
-.divider::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: #e2e8f0;
-}
-
-/* Social Buttons */
-.social-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 11px;
-}
-
-.btn-social {
-  height: 41px;
+.btn-secondary {
+  height: 46px;
+  padding: 0 18px;
   border: 1px solid #dbe4ef;
-  border-radius: 10px;
+  border-radius: 999px;
   background: #ffffff;
   color: #1e293b;
   font-family: inherit;
-  font-size: 0.85rem;
+  font-size: 0.86rem;
   font-weight: 600;
   cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
-  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
-.btn-social svg {
-  width: 18px;
-  height: 18px;
-  flex-shrink: 0;
-}
-
-.btn-social:hover {
+.btn-secondary:hover {
   background: #f8fafc;
   border-color: #cbd5e1;
 }
 
-.btn-social:active {
-  transform: translateY(1px);
+/* Returned Insights Panel */
+.result-panel {
+  margin-top: 22px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: #f8fbff;
+  border: 1px solid #d5e5fb;
 }
 
-/* Footer Sign-up Prompt */
-.signup-prompt {
-  margin: 20px 0 0;
-  text-align: center;
-  font-size: 0.87rem;
-  color: #334155;
+.result-panel.is-error {
+  background: #fef2f2;
+  border-color: #fecaca;
 }
 
-.signup-prompt a {
-  color: var(--blue-link);
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.signup-prompt a:hover {
-  text-decoration: underline;
-}
-
-/* Post-login Wellness Portal */
-.portal-shell {
-  width: min(880px, calc(100% - 32px));
-  margin: 42px auto;
-}
-
-.portal-header {
+.result-header {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 22px;
+  gap: 10px;
+  margin-bottom: 10px;
 }
 
-.portal-badge {
-  display: inline-block;
-  margin: 0 0 8px;
-  padding: 5px 12px;
+.result-header h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.result-tag {
+  padding: 3px 10px;
   border-radius: 999px;
-  background: #e0edff;
-  color: #0b5ed7;
-  font-size: 0.78rem;
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-size: 0.75rem;
   font-weight: 700;
 }
 
-.portal-header h1 {
+.result-panel.is-error .result-tag {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.insight-list {
   margin: 0;
-  font-size: clamp(1.6rem, 3vw, 2.2rem);
-  color: var(--text-dark);
-}
-
-.portal-user {
-  margin: 6px 0 0;
-  color: var(--text-muted);
-  font-size: 0.94rem;
-}
-
-.btn-signout {
-  border: 1px solid #cbd5e1;
-  background: #ffffff;
-  color: #1e293b;
-  font-family: inherit;
-  font-weight: 600;
-  font-size: 0.88rem;
-  padding: 10px 18px;
-  border-radius: 999px;
-  cursor: pointer;
-}
-
-.btn-signout:hover {
-  background: #f8fafc;
-}
-
-.portal-card {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 18px;
-  padding: 26px;
-  box-shadow: 0 12px 32px rgba(15, 35, 70, 0.06);
-  margin-bottom: 18px;
-}
-
-.portal-card h2 {
-  margin: 0 0 8px;
-  color: var(--text-dark);
-}
-
-.portal-note {
-  margin: 0 0 18px;
-  color: var(--text-muted);
-  font-size: 0.9rem;
+  padding-left: 18px;
+  display: grid;
+  gap: 8px;
+  font-size: 0.89rem;
   line-height: 1.5;
-}
-
-.wellness-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-  margin-bottom: 18px;
-}
-
-.wellness-grid label {
-  display: grid;
-  gap: 6px;
-  font-size: 0.86rem;
-  font-weight: 600;
   color: #1e293b;
 }
 
-.wellness-grid input {
-  height: 42px;
-  padding: 0 12px;
-  border: 1px solid #dbe4ef;
-  border-radius: 9px;
-  background: #f8fafc;
-  font-family: inherit;
-  font-size: 0.92rem;
+.disclaimer-text {
+  margin: 12px 0 0;
+  font-size: 0.83rem;
+  line-height: 1.5;
+  color: #475569;
 }
 
-.portal-submit {
-  max-width: 240px;
+.result-panel.is-error .disclaimer-text {
+  margin-top: 0;
+  color: #b91c1c;
+  font-weight: 500;
 }
 
-.result-card ul {
-  margin: 12px 0;
-  padding-left: 20px;
-  line-height: 1.6;
+.footer-note {
+  margin: 16px 0 0;
+  font-size: 0.8rem;
+  color: #64748b;
+  line-height: 1.45;
 }
 
 /* Responsive Breakpoints */
-@media (max-width: 900px) {
-  .auth-card {
+@media (max-width: 920px) {
+  .dashboard-card {
     grid-template-columns: 1fr;
-    max-width: 520px;
+    max-width: 580px;
   }
 
   .brand-panel {
@@ -753,28 +547,26 @@ body {
   }
 
   .hero-graphic {
-    height: 230px;
+    height: 220px;
   }
 
-  .form-panel {
-    padding: 32px 26px;
+  .workspace-panel {
+    padding: 30px 26px;
   }
 }
 
-@media (max-width: 520px) {
-  .auth-viewport {
+@media (max-width: 560px) {
+  .page-viewport {
     padding: 10px;
   }
 
-  .social-grid {
+  .field-grid,
+  .metric-strip {
     grid-template-columns: 1fr;
   }
 
-  .wellness-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .portal-header {
+  .form-actions {
     flex-direction: column;
+    align-items: stretch;
   }
 }

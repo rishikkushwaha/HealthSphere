@@ -15,31 +15,6 @@ function isBetween(value, minimum, maximum) {
   return Number.isFinite(value) && value >= minimum && value <= maximum;
 }
 
-app.post("/api/login", (request, response) => {
-  const role = request.body.role === "doctor" ? "doctor" : "patient";
-  const identifier = typeof request.body.identifier === "string" ? request.body.identifier.trim() : "";
-  const password = typeof request.body.password === "string" ? request.body.password : "";
-
-  if (!identifier) {
-    return response.status(400).json({
-      error: "Please enter your email or mobile number.",
-    });
-  }
-
-  if (password.length < 4) {
-    return response.status(400).json({
-      error: "Password must be at least 4 characters long.",
-    });
-  }
-
-  return response.json({
-    ok: true,
-    role,
-    roleLabel: role === "doctor" ? "Doctor / Hospital Portal" : "Patient / User Portal",
-    identifier,
-  });
-});
-
 app.post("/api/wellness-check", (request, response) => {
   const age = toNumber(request.body.age);
   const sleepHours = toNumber(request.body.sleepHours);
