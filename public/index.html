@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="HealthSphere wellness check MVP" />
+    <title>HealthSphere | Wellness Check</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">Personal wellness, simply explained</p>
+        <h1 id="page-title">HealthSphere</h1>
+        <p>Enter fictional or anonymized information to receive general wellness guidance.</p>
+        <p class="notice">This MVP does not save your data and is not a medical diagnosis tool.</p>
+      </section>
+
+      <section class="card" aria-labelledby="check-title">
+        <h2 id="check-title">Weekly wellness check</h2>
+        <form id="wellness-form">
+          <div class="field-grid">
+            <label>
+              Age
+              <input name="age" type="number" min="13" max="120" required placeholder="Example: 20" />
+            </label>
+            <label>
+              Average sleep each night (hours)
+              <input name="sleepHours" type="number" min="0" max="24" step="0.5" required placeholder="Example: 7.5" />
+            </label>
+            <label>
+              Weekly activity (minutes)
+              <input name="activityMinutes" type="number" min="0" max="10080" required placeholder="Example: 120" />
+            </label>
+            <label>
+              Typical water glasses per day
+              <input name="waterGlasses" type="number" min="0" max="30" step="1" required placeholder="Example: 6" />
+            </label>
+          </div>
+          <button type="submit">View wellness guidance</button>
+        </form>
+      </section>
+
+      <section id="result" class="card result" aria-live="polite" hidden>
+        <h2>Your general guidance</h2>
+        <ul id="insight-list"></ul>
+        <p id="disclaimer" class="notice"></p>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
