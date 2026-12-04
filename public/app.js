@@ -1,6 +1,27 @@
-const form = document.querySelector("#wellness-form");
+const loginView = document.querySelector("#login-view");
+const registerView = document.querySelector("#register-view");
+const openRegisterLink = document.querySelector("#open-register-link");
+const backToLoginLink = document.querySelector("#back-to-login-link");
+
+const loginForm = document.querySelector("#login-form");
+const loginIdentifierInput = document.querySelector("#login-identifier");
+const loginPasswordInput = document.querySelector("#login-password");
+const loginFeedback = document.querySelector("#login-feedback");
+const loginBtn = document.querySelector("#login-btn");
+const forgotBtn = document.querySelector("#forgot-btn");
+
+const registerForm = document.querySelector("#register-form");
+const registerNameInput = document.querySelector("#register-name");
+const registerIdentifierInput = document.querySelector("#register-identifier");
+const registerPasswordInput = document.querySelector("#register-password");
+const registerConfirmInput = document.querySelector("#register-confirm");
+const registerFeedback = document.querySelector("#register-feedback");
+const registerBtn = document.querySelector("#register-btn");
+
+const wellnessDashboard = document.querySelector("#wellness-dashboard");
+const wellnessForm = document.querySelector("#wellness-form");
+const wellnessSubmitBtn = document.querySelector("#wellness-submit-btn");
 const sampleBtn = document.querySelector("#sample-btn");
-const submitBtn = document.querySelector("#submit-btn");
 const resultSection = document.querySelector("#result");
 const resultStatus = document.querySelector("#result-status");
 const insightList = document.querySelector("#insight-list");
@@ -9,10 +30,212 @@ const disclaimer = document.querySelector("#disclaimer");
 const sleepInput = document.querySelector("#sleepHours");
 const activityInput = document.querySelector("#activityMinutes");
 const waterInput = document.querySelector("#waterGlasses");
-
 const metricSleep = document.querySelector("#metric-sleep");
 const metricActivity = document.querySelector("#metric-activity");
 const metricWater = document.querySelector("#metric-water");
+
+let loginRole = "patient";
+let registerRole = "patient";
+
+function showFeedback(element, message, type = "error") {
+  element.textContent = message;
+  element.className = `form-feedback is-${type}`;
+  element.hidden = false;
+}
+
+function clearFeedback(element) {
+  element.hidden = true;
+  element.textContent = "";
+}
+
+function setupRoleSwitch(containerSelector, onSelect) {
+  const tabs = document.querySelectorAll(`${containerSelector} .role-tab`);
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const role = tab.dataset.role === "doctor" ? "doctor" : "patient";
+      tabs.forEach((item) => {
+        const isSelected = item === tab;
+        item.classList.toggle("is-active", isSelected);
+        item.setAttribute("aria-selected", String(isSelected));
+      });
+      onSelect(role);
+    });
+  });
+}
+
+setupRoleSwitch("#login-view", (role) => {
+  loginRole = role;
+  loginIdentifierInput.placeholder =
+    role === "doctor" ? "Enter hospital email or doctor ID" : "Enter your email or mobile number";
+  clearFeedback(loginFeedback);
+});
+
+setupRoleSwitch("#register-view", (role) => {
+  registerRole = role;
+  registerIdentifierInput.placeholder =
+    role === "doctor" ? "Enter hospital email or doctor ID" : "Enter your email or mobile number";
+  clearFeedback(registerFeedback);
+});
+
+document.querySelectorAll(".toggle-password").forEach((button) => {
+  button.addEventListener("click", () => {
+    const input = document.getElementById(button.dataset.target);
+    if (!input) return;
+
+    const isHidden = input.type === "password";
+    input.type = isHidden ? "text" : "password";
+    button.setAttribute("aria-label", isHidden ? "Hide password" : "Show password");
+    button.setAttribute("aria-pressed", String(isHidden));
+
+    const eyeOpen = button.querySelector(".eye-open");
+    const eyeClosed = button.querySelector(".eye-closed");
+    if (eyeOpen && eyeClosed) {
+      eyeOpen.hidden = isHidden;
+      eyeClosed.hidden = !isHidden;
+    }
+  });
+});
+
+openRegisterLink.addEventListener("click", (event) => {
+  event.preventDefault();
+  clearFeedback(loginFeedback);
+  loginView.hidden = true;
+  registerView.hidden = false;
+  registerNameInput.focus();
+});
+
+backToLoginLink.addEventListener("click", (event) => {
+  event.preventDefault();
+  clearFeedback(registerFeedback);
+  registerView.hidden = true;
+  loginView.hidden = false;
+  loginIdentifierInput.focus();
+});
+
+forgotBtn.addEventListener("click", () => {
+  showFeedback(
+    loginFeedback,
+    "Password reset is unavailable until backend authentication endpoints are added. You can use the Weekly Wellness Check below without signing in.",
+    "info",
+  );
+});
+
+async function postAuthEndpoint(url, payload) {
+  const response = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+
+  const contentType = response.headers.get("content-type") || "";
+  if (!contentType.includes("application/json")) {
+    const error = new Error(
+      `Backend endpoint ${url} is not connected yet. You can still use the Weekly Wellness Check dashboard below.`,
+    );
+    error.notConnected = true;
+    throw error;
+  }
+
+  const data = await response.json();
+  if (!response.ok) {
+    throw new Error(data.error || "Request failed. Please check your details and try again.");
+  }
+
+  return data;
+}
+
+loginForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  clearFeedback(loginFeedback);
+
+  const identifier = loginIdentifierInput.value.trim();
+  const password = loginPasswordInput.value;
+
+  if (!identifier) {
+    showFeedback(loginFeedback, "Please enter your email or mobile number.");
+    loginIdentifierInput.focus();
+    return;
+  }
+
+  if (!password) {
+    showFeedback(loginFeedback, "Please enter your password.");
+    loginPasswordInput.focus();
+    return;
+  }
+
+  loginBtn.disabled = true;
+
+  try {
+    const data = await postAuthEndpoint("/api/login", {
+      role: loginRole,
+      identifier,
+      password,
+      remember: document.querySelector("#remember-me").checked,
+    });
+
+    showFeedback(loginFeedback, data.message || "Signed in successfully.", "success");
+    wellnessDashboard.scrollIntoView({ behavior: "smooth" });
+  } catch (error) {
+    showFeedback(loginFeedback, error.message, error.notConnected ? "info" : "error");
+  } finally {
+    loginBtn.disabled = false;
+  }
+});
+
+registerForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  clearFeedback(registerFeedback);
+
+  const fullName = registerNameInput.value.trim();
+  const identifier = registerIdentifierInput.value.trim();
+  const password = registerPasswordInput.value;
+  const confirmPassword = registerConfirmInput.value;
+
+  if (!fullName) {
+    showFeedback(registerFeedback, "Please enter your full name.");
+    registerNameInput.focus();
+    return;
+  }
+
+  if (!identifier) {
+    showFeedback(registerFeedback, "Please enter your email or mobile number.");
+    registerIdentifierInput.focus();
+    return;
+  }
+
+  if (password.length < 6) {
+    showFeedback(registerFeedback, "Password must be at least 6 characters.");
+    registerPasswordInput.focus();
+    return;
+  }
+
+  if (password !== confirmPassword) {
+    showFeedback(registerFeedback, "Passwords do not match.");
+    registerConfirmInput.focus();
+    return;
+  }
+
+  registerBtn.disabled = true;
+
+  try {
+    const data = await postAuthEndpoint("/api/register", {
+      role: registerRole,
+      fullName,
+      identifier,
+      password,
+    });
+
+    showFeedback(
+      registerFeedback,
+      data.message || "Account created! You can now log in.",
+      "success",
+    );
+  } catch (error) {
+    showFeedback(registerFeedback, error.message, error.notConnected ? "info" : "error");
+  } finally {
+    registerBtn.disabled = false;
+  }
+});
 
 function updateMetricPreview() {
   metricSleep.textContent = sleepInput.value !== "" ? `${sleepInput.value} hrs/night` : "— hrs/night";
@@ -32,12 +255,12 @@ sampleBtn.addEventListener("click", () => {
   updateMetricPreview();
 });
 
-form.addEventListener("submit", async (event) => {
+wellnessForm.addEventListener("submit", async (event) => {
   event.preventDefault();
 
-  const formData = new FormData(form);
+  const formData = new FormData(wellnessForm);
   const values = Object.fromEntries(formData.entries());
-  submitBtn.disabled = true;
+  wellnessSubmitBtn.disabled = true;
 
   try {
     const response = await fetch("/api/wellness-check", {
@@ -69,6 +292,6 @@ form.addEventListener("submit", async (event) => {
     disclaimer.textContent = error.message;
     resultSection.hidden = false;
   } finally {
-    submitBtn.disabled = false;
+    wellnessSubmitBtn.disabled = false;
   }
 });
