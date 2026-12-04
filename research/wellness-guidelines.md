@@ -62,13 +62,12 @@
 ---
 
 ## 5. Stress & Mental Wellbeing
-*(Note: Mental wellbeing is not yet part of the application's input form.)*
+*(Note: Not yet part of the application's input form.)*
 
-### 5.1 Everyday Stress-Management Habits
-- **Guideline:** Take short study/work breaks, practice slow breathing, stay physically active, keep a regular sleep routine, and talk to trusted friends, family, or a counselor when feeling overwhelmed.
+- **Everyday habits:** Take short breaks, practice slow breathing, stay active, keep regular sleep, and talk to someone you trust.
 - **By age group:**
-  - **Teens (13–17):** Balance exam/school pressure with outdoor play, hobbies, and open talks with parents or teachers.
-  - **College students & young adults (18–25):** Break large tasks into small steps, limit late-night doomscrolling, and stay connected with peers or campus counselors.
-  - **Adults (26+):** Set clear work-rest boundaries, prioritize sleep and movement, and make time for family or social support.
-- **When to seek professional support:** If stress, low mood, or anxiety lasts for weeks or interferes with sleep, studies, or daily life, reach out to a qualified doctor or mental health professional (in India, Tele-MANAS helpline: **14416**).
+  - **13–17:** Balance study pressure with outdoor play and open talks.
+  - **18–25:** Break tasks into small steps, limit late-night scrolling, and use campus/peer support.
+  - **26+:** Keep work-rest boundaries and make time for family/social support.
+- **When to seek help:** If stress or low mood lasts for weeks or affects daily life, contact a doctor or India's **Tele-MANAS helpline (14416)**.
 - **Source (NHS / MoHFW):** https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/top-tips-to-improve-your-mental-wellbeing/
