@@ -26,17 +26,10 @@
 - **Why:** Keeps muscles and bones strong. Start slow to avoid injury.
 - **Source (NHS):** https://www.nhs.uk/live-well/exercise/how-to-improve-strength-flexibility/
 
----
-
-## 3. Hydration
-- **Goal:** **8–10 glasses (2–2.5 L) of total fluids** a day for the Indian climate.
-- **What counts:** Water, chaas, coconut water, nimbu pani (low sugar), milk, and tea/coffee in moderation. Aim for pale yellow urine.
-- **Note:** Drink more in hot weather, exercise, or fever; follow doctor limits if you have kidney or heart issues.
-- **Source (ICMR-NIN):** https://www.nin.res.in/
 
 ---
 
-## 4. Healthy Daily Habits
+## 3. Healthy Daily Habits
 *(Not yet in the app's input form.)*
 
 - **Fruits & Vegetables:** Eat at least **400 g (5 portions)** a day of seasonal fruits and sabzi/salad.  
@@ -52,7 +45,7 @@
 
 ---
 
-## 5. Stress & Mental Wellbeing
+## 4. Stress & Mental Wellbeing
 *(Not yet in the app's input form.)*
 
 - **Daily habits:** Take short breaks, breathe slowly, stay active, sleep regularly, and talk to someone you trust.
