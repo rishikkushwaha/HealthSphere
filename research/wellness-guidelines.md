@@ -58,3 +58,17 @@
 ### 4.5 Daily Hand Hygiene
 - **Guideline:** Wash hands with soap and water for **20 seconds** before eating, after the restroom, and after coughing/sneezing.
 - **Source (MoHFW / WHO):** https://www.who.int/campaigns/world-hand-hygiene-day
+
+---
+
+## 5. Stress & Mental Wellbeing
+*(Note: Mental wellbeing is not yet part of the application's input form.)*
+
+### 5.1 Everyday Stress-Management Habits
+- **Guideline:** Take short study/work breaks, practice slow breathing, stay physically active, keep a regular sleep routine, and talk to trusted friends, family, or a counselor when feeling overwhelmed.
+- **By age group:**
+  - **Teens (13–17):** Balance exam/school pressure with outdoor play, hobbies, and open talks with parents or teachers.
+  - **College students & young adults (18–25):** Break large tasks into small steps, limit late-night doomscrolling, and stay connected with peers or campus counselors.
+  - **Adults (26+):** Set clear work-rest boundaries, prioritize sleep and movement, and make time for family or social support.
+- **When to seek professional support:** If stress, low mood, or anxiety lasts for weeks or interferes with sleep, studies, or daily life, reach out to a qualified doctor or mental health professional (in India, Tele-MANAS helpline: **14416**).
+- **Source (NHS / MoHFW):** https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/top-tips-to-improve-your-mental-wellbeing/
