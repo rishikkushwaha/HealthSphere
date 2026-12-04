@@ -24,7 +24,7 @@
 - **Guideline:** Strength exercises (bodyweight, yoga asanas, resistance, or weights) for major muscle groups on **2 or more days per week**.
 - **Why it matters:** Keeps muscles and bones strong alongside cardio.
 - **Exceptions:** Use proper form and start gradually to avoid injury.
-- **Source (WHO):** https://www.who.int/news-room/fact-sheets/detail/physical-activity
+- **Source (NHS):** https://www.nhs.uk/live-well/exercise/how-to-improve-strength-flexibility/
 
 ---
 
