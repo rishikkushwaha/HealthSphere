@@ -69,3 +69,27 @@
 - **Limitations or exceptions:** Athletes or individuals managing low blood sugar (hypoglycemia) may have different short-term carbohydrate needs under medical guidance.
 
 
+
+### 4.3 Limiting Excess Salt (Sodium)
+- **Recommendation:** Keep daily salt intake to **less than 5 grams (about 1 teaspoon) per day** for adults.
+- **Intended population:** General adult population.
+- **Simple explanation:** Most excess salt comes from packaged snacks, instant noodles, and fast food rather than the salt shaker. Cutting back helps keep blood pressure in a healthy range.
+- **Source organisation:** World Health Organization (WHO)
+- **Direct reference URL:** https://www.who.int/news-room/fact-sheets/detail/salt-reduction
+- **Limitations or exceptions:** People who sweat heavily during intense exercise or have specific medical conditions affecting sodium levels should follow tailored medical advice. *(Note: Salt intake is not yet part of the application's input form.)*
+
+### 4.4 Balanced Meals & Whole Grains
+- **Recommendation:** Base meals around **whole grains and starchy foods** (like brown rice, oats, or whole-wheat bread), paired with **proteins** (beans, lentils, fish, eggs, or lean meat) and vegetables.
+- **Intended population:** General population, including college students.
+- **Simple explanation:** Eating regular, balanced meals gives steady energy for classes and studying, instead of the quick crash from skipping meals or eating only sugary snacks.
+- **Source organisation:** National Health Service (NHS)
+- **Direct reference URL:** https://www.nhs.uk/live-well/eat-well/the-eatwell-guide/
+- **Limitations or exceptions:** People with food allergies, celiac disease, or specific medical diets should follow guidance from a qualified healthcare professional or dietitian. *(Note: Meal composition is not yet part of the application's input form.)*
+
+### 4.5 Daily Hand Hygiene
+- **Recommendation:** Wash hands with **soap and clean running water for at least 20 seconds**, especially before eating, after using the restroom, and after coughing or sneezing.
+- **Intended population:** General population, especially students in shared classrooms, hostels, and dining halls.
+- **Simple explanation:** Clean hands are one of the simplest ways to stop everyday germs from spreading on campus. When soap and water aren't available, an alcohol-based hand sanitizer (at least 60% alcohol) works well.
+- **Source organisation:** Centers for Disease Control and Prevention (CDC)
+- **Direct reference URL:** https://www.cdc.gov/clean-hands/about/index.html
+- **Limitations or exceptions:** Handwashing helps prevent common infections but does not replace medical care when someone is already ill. *(Note: Hand hygiene is not yet part of the application's input form.)*
